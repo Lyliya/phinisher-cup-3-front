@@ -7,6 +7,7 @@ const userStore = useUserStore();
 const route = useRoute();
 const { user } = storeToRefs(userStore);
 const config = useRuntimeConfig();
+let dotdotdot = ref("");
 
 const register = async (code: string) => {
   return await $fetch<RegisterResponse>("/user/register", {
@@ -51,8 +52,22 @@ watch(
   },
   { immediate: true },
 );
+
+onMounted(() => {
+  setInterval(() => {
+    if (dotdotdot.value.length < 3) {
+      dotdotdot.value = dotdotdot.value + ".";
+    } else {
+      dotdotdot.value = "";
+    }
+  }, 1000);
+});
 </script>
 
 <template>
-  <p>Login...</p>
+  <div class="background h-screen w-screen flex items-center justify-center">
+    <MySection
+      ><p class="text-4xl">Connexion{{ dotdotdot }}</p></MySection
+    >
+  </div>
 </template>
