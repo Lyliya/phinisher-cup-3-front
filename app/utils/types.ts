@@ -16,3 +16,12 @@ export type RegisterResponse = {
     id: string,
     twitch_id: number,
 }
+
+export type Run = {
+}
+
+export type LeaboardDetailResponse = {
+    id: string,
+    name: string,
+    runs: Run[]
+}

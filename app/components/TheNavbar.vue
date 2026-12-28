@@ -34,8 +34,10 @@ const logout = () => {
         >
       </li>
       <li>
-        <a class="text-3xl hover:underline hover:underline-offset-8"
-          >TABLEAU DES SCORES</a
+        <NuxtLink
+          class="text-3xl hover:underline hover:underline-offset-8"
+          to="cups"
+          >TABLEAU DES SCORES</NuxtLink
         >
       </li>
       <li>
